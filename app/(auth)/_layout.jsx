@@ -2,6 +2,7 @@
 import React from "react";
 import { Stack, Redirect } from "expo-router";
 import { ClerkProvider, useAuth } from "@clerk/clerk-expo";
+import { HeaderShownContext } from "@react-navigation/elements";
 
 // Inner component that uses the hook
 function AuthContent() {
@@ -13,9 +14,9 @@ function AuthContent() {
   }
 
   // Otherwise, show auth stack (sign-in / sign-up pages)
-  return <Stack />;
+  return <Stack screenOptions={{headerShown:false}}/>;
 }
-
+ 
 // Outer component wraps everything in ClerkProvider
 export default function AuthRoutesLayout() {
   return (
