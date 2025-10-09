@@ -7,6 +7,7 @@ import { styles } from '../../assets/styles/auth.styles'
 import { Ionicons } from '@expo/vector-icons'
 import { COLORS } from '../../constants/colors'
 import { Image } from 'expo-image';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view'
 
 export default function SignUpScreen() {
   const { isLoaded, signUp, setActive } = useSignUp()
@@ -101,11 +102,11 @@ export default function SignUpScreen() {
   }
 
   return (
-    <View style={{flex:1, alignItems:"center",justifyContent:"center"}}>
+    <View style={{flex:1, alignItems:"center", justifyContent:"center"}}>
      <View style={styles.container}>
        <Image source={require("../../assets/images/revenue-i2.png")} style={styles.illustration}  />
         <Text style= {styles.title}>Create Account</Text>
-        
+         
         {error? (
           <View style={styles.errorBox}>
             <Ionicons name="alert-circle" size={20} color={COLORS.expense} />
@@ -115,26 +116,34 @@ export default function SignUpScreen() {
             </TouchableOpacity>
           </View>
         ) : null}
+
         <TextInput
-          autoCapitalize="none"
+          style = {[styles.input,error&& styles.errorInput]}
+          autoCapitalize='none'
           value={emailAddress}
+          placeholderTextColor='#9A8478'
           placeholder="Enter email"
           onChangeText={(email) => setEmailAddress(email)}
         />
+
         <TextInput
+          style = {[styles.input,error&& styles.errorInput]}
+          autoCapitalize='none'
           value={password}
+          placeholderTextColor='#9A8478'
           placeholder="Enter password"
-          secureTextEntry={true}
+          secureTextEntry = {true}
           onChangeText={(password) => setPassword(password)}
         />
-        <TouchableOpacity onPress={onSignUpPress}>
-          <Text>Continue</Text>
-        </TouchableOpacity>
-        <View style={{ display: 'flex', flexDirection: 'row', gap: 3 }}>
-          <Text>Already have an account?</Text>
-          <Link href="/sign-in">
-            <Text>Sign in</Text>
-          </Link>
+
+            <TouchableOpacity style={styles.button} onPress={onSignUpPress}>
+                    <Text style={styles.buttonText}>Sign up</Text>      
+              </TouchableOpacity>
+        <View style={styles.footerContainer}>
+          <Text style={styles.footerText}>Already have an account?</Text>
+          <TouchableOpacity onPress={() => router.back()}>
+             <Link href={"/sign-in"}>  <Text style={styles.linkText}>Sign in</Text></Link>
+          </TouchableOpacity>
         </View>
       </View>
     </View>
