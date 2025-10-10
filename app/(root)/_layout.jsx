@@ -1,26 +1,13 @@
-// Layout.jsx
-import { Stack, Redirect } from "expo-router";
-import { ClerkProvider, useUser } from "@clerk/clerk-expo";
-import React from "react";
+import { useUser } from "@clerk/clerk-expo";
+import { Redirect } from "expo-router";
+import { Stack } from "expo-router/stack";
 
-// Inner component that actually uses Clerk hooks
-function AuthenticatedStack() {
-  const { isSignedIn } = useUser();
-
-  if (!isSignedIn) {
-    // If not signed in, redirect to sign-in page
-    return <Redirect href="/sign-in" />;
-  }
-
-  // If signed in, show your app stack
-  return <Stack screenOptions={{ headerShown: false }} />;
-}
-
-// Outer component wraps everything in ClerkProvider
 export default function Layout() {
-  return (
-    <ClerkProvider publishableKey="pk_test_YWxsb3dpbmctZ29zaGF3ay00NC5jbGVyay5hY2NvdW50cy5kZXYk">
-      <AuthenticatedStack />
-    </ClerkProvider>
-  );
+  const { isSignedIn, isLoaded } = useUser();
+
+  if (!isLoaded) return null; // this is for a better ux
+
+  if (!isSignedIn) return <Redirect href={"/sign-in"} />;
+
+  return <Stack screenOptions={{ headerShown: false }} />;
 }

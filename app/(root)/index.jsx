@@ -32,4 +32,5 @@ export default function App() {
     </ClerkProvider>
   );
 }
+
 //EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_YWxsb3dpbmctZ29zaGF3ay00NC5jbGVyay5hY2NvdW50cy5kZXYk
