@@ -55,7 +55,7 @@ export default function Page() {
     >
       <View style= {{flex:1,alignItems:"center", justifyContent:"center"}}>
       <View style={styles.container}>
-        <Image source={require("../../assets/images/revenue-i4.png")} style={styles.illustration} />
+        <Image source={require("../../assets/images/onee.jpeg")} style={styles.illustration} />
         <Text style={styles.title}>Welcome Back</Text>
 
         {error ? (

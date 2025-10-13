@@ -39,7 +39,7 @@ const purpleTheme = {
 
 const oceanTheme = {
   primary: "#0277BD",
-  background: "#E1F5FE",
+  background: "rgba(253, 254, 255, 1)",
   text: "#01579B",
   border: "#B3E5FC",
   white: "#FFFFFF",
@@ -50,12 +50,40 @@ const oceanTheme = {
   shadow: "#000000",
 };
 
+const grayTheme = {
+  primary: "#757575",
+  background: "#F5F5F5",
+  text: "#424242",
+  border: "#E0E0E0",
+  white: "#FFFFFF",
+  textLight: "#9E9E9E",
+  expense: "#D32F2F",
+  income: "#388E3C",
+  card: "#FFFFFF",
+  shadow: "#000000",
+};
+const creativeTheme = {
+  primary: "#5F010D",     
+  background: "#FFF5F5",  
+  text: "#3A1C1C",        
+  border: "#FFD6D6",      // Light pink border tone
+  white: "#FFFFFF",       // Standard white for cards and highlights
+  textLight: "#9C6C6C",   // Muted pinkish-brown for secondary text
+  accent: "#FFB74D",      // Warm orange/yellow (matches bulb and book)
+  secondary: "#D84315",   // Deep orange for highlights or icons
+  card: "#FFECEC",        // Light pink card background
+  shadow: "#4A0000",      // Dark reddish shadow tone
+};
+
+
 export const THEMES = {
   coffee: coffeeTheme,
   forest: forestTheme,
   purple: purpleTheme,
   ocean: oceanTheme,
+  gray: grayTheme,
+  creative:creativeTheme,
 };
 
 // 👇 change this to switch theme
-export const COLORS = THEMES.coffee;
+export const COLORS = THEMES.ocean;
