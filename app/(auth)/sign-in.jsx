@@ -3,7 +3,7 @@ import { Link, useRouter } from "expo-router";
 import { Text, TextInput, TouchableOpacity, View, Image } from "react-native";
 import { useState } from "react";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
-import { styles } from "../../assets/styles/auth.styles";
+import { styles } from "../../assets/styles/auth.styles.js";
 import { Ionicons } from "@expo/vector-icons";
 import { COLORS } from "../../constants/colors";
 
@@ -53,9 +53,9 @@ export default function Page() {
       enableAutomaticScroll={true}
       extraScrollHeight={30}
     >
-      <View style= {{flex:1,alignItems:"center", justifyContent:"center"}}>
+      <View style={{flex:1,alignItems:"center",justifyContent:"center"}}>
       <View style={styles.container}>
-        <Image source={require("../../assets/images/onee.jpeg")} style={styles.illustration} />
+        <Image source={require("../../assets/images/revenue-i4.png")} style={styles.illustration} />
         <Text style={styles.title}>Welcome Back</Text>
 
         {error ? (

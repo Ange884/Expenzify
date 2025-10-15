@@ -1,9 +1,8 @@
 import { useState } from "react";
-import { Link } from "expo-router";
 import { Text, TextInput, TouchableOpacity, View } from "react-native";
 import { useSignUp } from "@clerk/clerk-expo";
 import { useRouter } from "expo-router";
-import { styles } from "../../assets/styles/auth.styles";
+import { styles } from "../../assets/styles/auth.styles.js";
 import { Ionicons } from "@expo/vector-icons";
 import { COLORS } from "../../constants/colors";
 import { Image } from "expo-image";
@@ -110,9 +109,9 @@ export default function SignUpScreen() {
       enableOnAndroid={true}
       enableAutomaticScroll={true}
     >
-      <View style={{flex:1, alignItems:"center", justifyContent:"center"}}>
+      <View style={{flex:1,alignItems:"center",justifyContent:"center"}}>
       <View style={styles.container}>
-        <Image source={require("../../assets/images/onee.jpeg")} style={styles.illustration} />
+        <Image source={require("../../assets/images/revenue-i2.png")} style={styles.illustration} />
 
         <Text style={styles.title}>Create Account</Text>
 
@@ -150,11 +149,9 @@ export default function SignUpScreen() {
 
         <View style={styles.footerContainer}>
           <Text style={styles.footerText}>Already have an account?</Text>
-          <Link href="/sign-in" asChild>
-            <TouchableOpacity>
-              <Text style={styles.linkText}>Sign in</Text>
-            </TouchableOpacity>
-          </Link>
+          <TouchableOpacity onPress={() => router.back()}>
+            <Text style={styles.linkText}>Sign in</Text>
+          </TouchableOpacity>
         </View>
       </View>
       </View>
